@@ -1,0 +1,127 @@
+/* RotaryMesh – Farben: Rotary-Blau und Rotary-Gold */
+@font-face{font-family:"Open Sans";src:url(assets/open-sans.woff2) format("woff2");font-weight:300 800;font-stretch:75% 100%;font-display:swap}
+:root{color-scheme:light;--blau:#0c3c7c;--tief:#082a5a;--gold:#f7a81b;--hell:#fff3d9;--ink:#13233c;--grau:#4b5a70;--linie:#d5dce6;--wald:#d3e6c4;--see:#93c8ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--blau);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--tief);outline-offset:3px}
+h1,h2,h3{font-stretch:85%;font-weight:750;line-height:1.1;color:var(--blau);margin:0;text-wrap:balance}
+h1{font-size:clamp(2.25rem,4.6vw,3.25rem);color:var(--tief)}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:.6em}
+h3{font-size:1.3rem;margin-bottom:.35em}
+p{margin:0 0 1em;max-width:66ch}
+.innen{max-width:1240px;margin-inline:auto}
+section,footer{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.gross{font-size:1.2rem;line-height:1.5}
+.knopf{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:2px solid var(--blau);border-radius:8px;background:var(--blau);color:#fff;font:700 1rem/1.2 "Open Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.knopf:hover{background:var(--tief);border-color:var(--tief)}
+.knopf.leer{background:transparent;color:var(--tief);border-color:var(--tief)}
+.knopf.leer:hover{background:var(--tief);color:#fff}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:16px;top:12px;z-index:30;background:#fff;padding:10px}
+
+/* Kopf und Menü */
+.kopf{padding-inline:max(5vw,16px);position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linie)}
+.kopf .innen{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+.marke{display:flex;align-items:center;gap:12px;font-weight:750;font-size:1.4rem;font-stretch:90%;text-decoration:none;color:var(--blau)}
+.marke img{width:72px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:600;font-size:.97rem;color:var(--ink)}
+nav a:hover{background:var(--hell)}
+nav a[aria-current]{background:var(--gold);color:var(--tief)}
+.burger{display:none;width:48px;height:48px;padding:0;border:0;border-radius:8px;background:var(--blau);cursor:pointer;place-items:center}
+.burger i{display:block;width:22px;height:3px;border-radius:2px;background:#fff;margin:2.5px auto;transition:transform .2s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* Start */
+.start{padding:0;background:var(--gold);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.start .text{align-self:center;padding:48px clamp(24px,4vw,64px) 48px max(5vw,16px,calc(50vw - 620px));color:var(--tief)}
+.start .text p{margin-top:1.1em}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.karte{position:relative;background:#f6f8ee;display:flex;flex-direction:column}
+.karte svg{width:100%;flex:1;max-height:800px;touch-action:manipulation}
+.karte text{font:700 21px "Open Sans",sans-serif;font-stretch:88%;fill:var(--tief);paint-order:stroke;stroke:#f6f8ee;stroke-width:5px;stroke-linejoin:round}
+.karte text.see{font-weight:500;font-style:italic;font-size:18px;fill:#1c5684;stroke:none}
+.netz{stroke:#7d93b3;stroke-width:3}
+.netz .weg{stroke:var(--blau);stroke-width:8}
+.netz .tot{stroke:#c3cad4;stroke-dasharray:3 9}
+.kn{cursor:pointer}
+.kn:focus-visible{outline:none}.kn:focus-visible .ring{stroke:var(--tief);stroke-width:5}
+.kn .ring{fill:transparent}
+.kn .punkt{fill:var(--blau);stroke:#fff;stroke-width:3}
+.kn use{stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
+.kn.ende{cursor:default}.kn.ende .punkt{fill:var(--gold);stroke:var(--tief)}.kn.ende use{stroke:var(--tief)}
+.kn.aus .punkt{fill:#fff;stroke:#8a94a3}.kn.aus use{display:none}.kn .kreuz{display:none}
+.kn.aus .kreuz{display:block;stroke:#b3261e;stroke-width:5;stroke-linecap:round}
+#bote{fill:var(--gold);stroke:var(--tief);stroke-width:4}
+.lage{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--tief);color:#fff;padding:12px 20px;min-height:88px}
+.lage p{margin:0;flex:1 1 260px;font-size:.97rem;line-height:1.45}
+.lage button{min-height:44px;padding:8px 16px;border:2px solid #fff;border-radius:8px;background:transparent;color:#fff;font:600 .95rem "Open Sans",sans-serif;cursor:pointer}
+.lage button:hover{background:#fff;color:var(--tief)}.lage :focus-visible{outline-color:var(--gold)}
+.lage .quelle{flex:1 1 100%;font-size:13px;color:#c9d6e8}.quelle a{color:inherit}
+
+/* Abschnitte */
+.zitat{font-size:clamp(1.35rem,2.3vw,1.75rem);line-height:1.35;font-weight:650;font-stretch:88%;color:var(--blau);max-width:26em}
+.faecher{list-style:none;padding:0;margin:0 0 1.4em;display:flex;flex-wrap:wrap;gap:8px}
+.faecher li{background:var(--hell);color:var(--tief);font-weight:650;padding:6px 14px;border-radius:6px}
+.blau{background:var(--blau);color:#fff}.blau h2,.blau h3{color:#fff}.blau a:not(.knopf){color:#ffd88f}.blau :focus-visible{outline-color:var(--gold)}
+.ablauf{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.ablauf svg{width:100%;margin-bottom:14px;background:var(--tief);border-radius:10px}
+.ablauf p{margin:0}
+figure{margin:0}figure img{width:100%;border-radius:10px}
+figcaption{font-size:.9rem;color:var(--grau);margin-top:8px}
+.standort{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.schild img{border:1px solid var(--linie)}
+.spende{background:var(--gold)}.spende h2,.spende p,.spende dd,.spende dt{color:var(--tief)}
+.spende .zwei{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+.qr{background:#fff;border-radius:14px;padding:20px;text-align:center;max-width:380px;justify-self:center;width:100%}
+.qr img{width:100%;image-rendering:pixelated}.qr p{margin:10px auto 0;font-weight:600;font-size:1rem;line-height:1.4}
+.konto{margin:0 0 24px}.konto dt{font-size:.95rem}.konto dd{margin:0 0 14px;font-weight:750;font-size:1.25rem;line-height:1.3}
+.konto .iban{font-size:clamp(1.3rem,3vw,2rem);font-stretch:85%;font-variant-numeric:tabular-nums}
+.iban span{display:inline-block;margin-right:.28em}
+.schritte{counter-reset:s;list-style:none;margin:32px 0 0;padding:0;border-top:2px solid var(--blau)}
+.schritte li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,2fr);gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--linie)}
+.schritte li::before{content:counter(s);font-weight:800;font-size:2rem;line-height:1;color:var(--blau)}
+.schritte p{margin:0}
+.technik{background:#eef3f9}
+.werte{display:grid;grid-template-columns:1.7fr 1.3fr .75fr .75fr;margin:28px 0 12px;background:var(--blau);border-radius:12px;color:#fff;overflow:hidden}
+.werte div{padding:24px clamp(16px,2.2vw,32px);border-left:1px solid #ffffff38}.werte div:first-child{border:0;background:var(--gold);color:var(--tief)}
+.werte dt{font-size:1rem}.werte dd{margin:4px 0 0;font-weight:750;font-stretch:80%;font-size:clamp(1.9rem,3.7vw,3.1rem);line-height:1.1;white-space:nowrap}
+.werte small{font-size:.5em;font-weight:650}
+.regionen{list-style:none;padding:0;margin:0 0 1.2em}
+.regionen li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid #c5d0de}
+code,pre{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace}
+.regionen code{font-weight:700;font-size:1.15rem;color:var(--blau)}
+.befehle{background:var(--tief);color:#fff;border-radius:12px;padding:18px 20px}
+.befehle pre{margin:0;overflow-x:auto;font-size:.95rem;line-height:1.7}
+.befehle .knopf{margin-top:14px;background:#fff;color:var(--tief);border-color:#fff;min-height:44px}
+.befehle :focus-visible{outline-color:var(--gold)}
+.klein{font-size:.95rem;color:var(--grau)}.neben{margin-top:14px}
+.kontakt a.post{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:750;font-stretch:85%}
+footer{background:var(--tief);color:#fff;font-size:.95rem;padding-block:44px}
+footer a{color:#ffd88f}footer h2{font-size:1.25rem;color:#fff}footer p{max-width:60ch}
+
+@media(min-width:1540px){.start{grid-template-columns:minmax(0,1fr) 770px}}
+@media(max-width:1020px){
+ .js .burger{display:grid;align-content:center}
+ .js nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:3px solid var(--gold);padding:8px 16px 16px;max-height:calc(100vh - 64px);overflow:auto}
+ .js nav.auf{display:block}.js nav ul{display:block}.js nav a{padding:13px 12px;font-size:1.1rem}
+ html:not(.js) .kopf .innen{flex-wrap:wrap}html:not(.js) nav ul{flex-wrap:wrap}
+}
+@media(max-width:860px){
+ .start,.zwei,.standort{grid-template-columns:minmax(0,1fr)}
+ .start .text{padding:36px max(5vw,16px)}
+ .karte svg{max-height:none}.lage{padding-inline:max(5vw,16px)}
+ .ablauf{grid-template-columns:minmax(0,1fr)}.ablauf li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center}.ablauf svg{margin:0}
+ .schild{max-width:440px}
+ .schritte li{grid-template-columns:44px minmax(0,1fr)}.schritte li p{grid-column:2}
+ .werte{grid-template-columns:1fr 1fr}.werte div:nth-child(-n+2){grid-column:1/-1;border-left:0}.werte div:nth-child(n+3){border-top:1px solid #ffffff38}.werte div:nth-child(3){border-left:0}
+}
+@media(min-width:600px) and (max-width:860px){.spende .zwei{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+@media(max-width:599px){.spende .zwei{grid-template-columns:minmax(0,1fr)}.ablauf li{grid-template-columns:minmax(0,1fr)}.karte text{font-size:26px}.karte text.see{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.kopf,.lage,.knoepfe{display:none}}
