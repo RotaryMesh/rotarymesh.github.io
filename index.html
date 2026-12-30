@@ -93,14 +93,44 @@
 
 <section id="mitmachen"><div class="innen">
  <h2>Helfen 3: Machen Sie doch einfach selbst mit</h2>
- <p class="gross">Zum Schreiben genügt ein kleines Funkgerät und ein Smartphone. Wer das Netz erweitern will, richtet ein zweites Gerät als Repeater ein.</p>
- <ol class="schritte">
-  <li><h3>Gerät besorgen</h3><p>Sie brauchen ein LoRa-Funkmodul in der Ausführung für 868 MHz, zum Beispiel von Heltec oder RAK Wireless. Welche Geräte unterstützt werden, zeigt der <a href="https://meshcore.io/flasher">MeshCore-Flasher</a>. Schließen Sie immer zuerst die Antenne an, dann den Strom.</p></li>
-  <li><h3>Firmware aufspielen</h3><p>Das Gerät per USB an den Computer anschließen und die Firmware im Browser über den <a href="https://meshcore.io/flasher">Flasher</a> installieren: „Companion“ zum Schreiben mit dem Smartphone, „Repeater“ zum Weiterleiten.</p></li>
-  <li><h3>App verbinden</h3><p>Die MeshCore-App gibt es für <a href="https://play.google.com/store/apps/details?id=com.liamcottle.meshcore.android">Android</a> und <a href="https://apps.apple.com/us/app/meshcore/id6742354151">iPhone</a>. Sie verbindet sich per Bluetooth mit dem Companion.</p></li>
-  <li><h3>Funkdaten einstellen</h3><p>In der App das Preset „EU/UK (Narrow)“ wählen und mit den <a href="#funkdaten">Funkdaten</a> unten vergleichen. Einen Repeater richten Sie per USB über <a href="https://config.meshcore.io">config.meshcore.io</a> ein und tragen dort zusätzlich die Regionen ein.</p></li>
-  <li><h3>Aufstellen und melden</h3><p>Repeater möglichst hoch und mit freier Sicht montieren. Schreiben Sie uns an <a href="mailto:eutin@rotary.de">eutin@rotary.de</a>, wenn Sie dabei sind oder Hilfe brauchen.</p></li>
- </ol>
+ <p class="gross">Dafür gibt es zwei Wege. Entscheidend ist die Firmware, die Sie auf das Funkgerät spielen: Sie macht es entweder zum Companion oder zum Repeater. Wer beides möchte, braucht zwei Geräte.</p>
+ <div class="zwei" style="gap:20px;align-items:stretch;margin-top:32px">
+  <div style="background:var(--gold);border-radius:12px;padding:clamp(20px,3vw,32px);color:var(--tief)">
+   <h3 style="font-size:1.6rem;color:var(--tief)">Companion: selbst schreiben</h3>
+   <p>Ihr persönliches Funkgerät für unterwegs und zu Hause. Es verbindet sich mit dem Smartphone, sendet und empfängt Ihre Nachrichten, leitet aber keine fremden weiter.</p>
+   <p style="margin:0"><a class="knopf" href="#companion-einrichten">Companion einrichten</a></p>
+  </div>
+  <div class="blau" style="border-radius:12px;padding:clamp(20px,3vw,32px)">
+   <h3 style="font-size:1.6rem">Repeater: das Netz erweitern</h3>
+   <p>Eine feste Station, die rund um die Uhr Nachrichten anderer weiterleitet und so die Reichweite für alle vergrößert. Zum Schreiben ist sie nicht gedacht.</p>
+   <p style="margin:0"><a class="knopf" style="background:#fff;border-color:#fff;color:var(--tief)" href="#repeater-einrichten">Repeater einrichten</a></p>
+  </div>
+ </div>
+
+ <div id="companion-einrichten" style="margin-top:clamp(44px,6vw,72px)">
+  <h3 style="font-size:1.7rem">So richten Sie einen Companion ein</h3>
+  <p>Einrichtung und Bedienung laufen über die App auf dem Smartphone.</p>
+  <ol class="schritte" style="margin-top:20px">
+   <li><h3>Hardware</h3><p>Ein kleines, tragbares LoRa-Gerät für 868 MHz mit Akku und Bluetooth, zum Beispiel Seeed T1000-E oder Heltec T114. Eine kleine Antenne genügt. Ein Solarpanel oder ein wetterfestes Gehäuse brauchen Sie nicht.</p></li>
+   <li><h3>Firmware aufspielen</h3><p>Schrauben Sie zuerst die Antenne an, falls sie abnehmbar ist. Schließen Sie das Gerät dann per USB-Datenkabel an den Computer an. Öffnen Sie in Chrome oder Edge den <a href="https://meshcore.io/flasher">MeshCore-Flasher</a>, wählen Sie Ihr Gerät und dann die Variante <strong>„Companion“ mit Bluetooth (BLE)</strong>.</p></li>
+   <li><h3>App verbinden</h3><p>Installieren Sie die MeshCore-App für <a href="https://play.google.com/store/apps/details?id=com.liamcottle.meshcore.android">Android</a> oder <a href="https://apps.apple.com/us/app/meshcore/id6742354151">iPhone</a> und verbinden Sie sie per Bluetooth mit dem Gerät. Der voreingestellte Kopplungscode ist 123456, Geräte mit Display können einen eigenen anzeigen.</p></li>
+   <li><h3>In der App einstellen</h3><p>Geben Sie sich einen Namen und wählen Sie das Preset <strong>„EU/UK (Narrow)“</strong>. Vergleichen Sie die Werte mit den <a href="#funkdaten">Funkdaten</a> unten. Eine Region tragen Sie hier nicht fest ein: Sie können sie in der App je Gruppenkanal wählen, um die Reichweite Ihrer Nachrichten zu begrenzen.</p></li>
+   <li><h3>Losschreiben</h3><p>Machen Sie sich in der App mit einem „Advert“ im Netz bekannt. Danach können andere Sie als Kontakt sehen und Ihnen schreiben.</p></li>
+  </ol>
+ </div>
+
+ <div id="repeater-einrichten" style="margin-top:clamp(44px,6vw,72px)">
+  <h3 style="font-size:1.7rem">So richten Sie einen Repeater ein</h3>
+  <p>Eingerichtet wird er per USB am Computer, am besten vollständig vor der Montage. Mit der App lässt er sich nicht per Bluetooth verbinden.</p>
+  <ol class="schritte" style="margin-top:20px">
+   <li><h3>Hardware</h3><p>Ein sparsames LoRa-Gerät für 868 MHz, zum Beispiel ein RAK WisBlock (RAK4631) oder ein fertiger Solar-Repeater wie der SenseCAP Solar Node. Für draußen kommen ein wetterfestes Gehäuse, eine gute Außenantenne und eine dauerhafte Stromversorgung dazu, also Solarpanel mit Akku oder ein Netzteil.</p></li>
+   <li><h3>Firmware aufspielen</h3><p>Schließen Sie zuerst die Antenne an, dann das USB-Datenkabel. Wählen Sie im <a href="https://meshcore.io/flasher">MeshCore-Flasher</a> Ihr Gerät und dann die Variante <strong>„Repeater“</strong>.</p></li>
+   <li><h3>Am Computer einstellen</h3><p>Öffnen Sie <a href="https://config.meshcore.io">config.meshcore.io</a> und verbinden Sie den Repeater per USB. Legen Sie einen Namen mit Ortsbezug fest und ändern Sie unbedingt das Admin-Passwort, denn ab Werk lautet es „password“. Tragen Sie dann Frequenz, Bandbreite, SF und CR aus den <a href="#funkdaten">Funkdaten</a> ein.</p></li>
+   <li><h3>Regionen eintragen</h3><p>Das ist nur beim Repeater nötig: Er leitet Nachrichten mit einer Region nur weiter, wenn diese bei ihm hinterlegt ist. Tragen Sie alle <a href="#funkdaten">unten genannten Regionen</a> ein. Dort stehen auch die fertigen Befehle für die Konsole.</p></li>
+   <li><h3>Testen und montieren</h3><p>Prüfen Sie noch am Boden mit einem Companion, ob der Repeater in der App erscheint. Montieren Sie ihn dann möglichst hoch und mit freier Sicht. Mit dem Admin-Passwort können Sie ihn später aus der App per Funk verwalten.</p></li>
+  </ol>
+ </div>
+ <p style="margin:32px 0 0">Sie sind dabei oder brauchen Hilfe? Schreiben Sie uns an <a href="mailto:eutin@rotary.de">eutin@rotary.de</a>.</p>
 </div></section>
 
 <section id="funkdaten" class="technik"><div class="innen">
